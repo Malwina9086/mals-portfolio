@@ -61,8 +61,7 @@ export default function WorkPage() {
           onChange={onSearchChange}
           onKeyDown={onSearchKeyDown}
           placeholder={t("work.search.placeholder")}
-          className="w-full md:w-80 rounded-xl border px-3 py-2"
-          aria-label={t("work.search.placeholder")}
+className="w-full md:w-80 rounded-xl border px-3 py-2 bg-white dark:bg-zinc-800 border-zinc-300 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400"          aria-label={t("work.search.placeholder")}
         />
 
         <div className="flex flex-wrap gap-2" aria-label="Filter by technology">
@@ -87,8 +86,7 @@ export default function WorkPage() {
           <button
             type="button"
             onClick={clearAll}
-            className="md:ml-auto rounded-xl border px-3 py-1.5 text-sm hover:bg-muted"
-            aria-label={t("work.clear")}
+className="md:ml-auto rounded-xl border px-3 py-1.5 text-sm border-zinc-300 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800"            aria-label={t("work.clear")}
             title={t("work.clear")}
           >
             {t("work.clear")}

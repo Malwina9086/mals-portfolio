@@ -5,6 +5,9 @@ import App from "./App";
 import "./index.css";
 
 import { I18nProvider } from "./i18n";
+import { initTheme } from "./utils/theme";
+
+initTheme();
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

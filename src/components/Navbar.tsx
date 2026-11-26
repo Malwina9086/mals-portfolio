@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { NavLink } from "react-router-dom";
 import { useI18n } from "../i18n";
+import { useTheme } from "../utils/theme";
 
 /** Linki w menu */
 type NavItem = { to: string; key?: string; label?: string };
@@ -12,20 +13,18 @@ const NAV: NavItem[] = [
   { to: "/resume", key: "nav.resume", label: "Resume" },
 ];
 
-/** Klasy dla desktopowych linków */
 function desktopLinkClass({ isActive }: { isActive: boolean }) {
   return [
     "px-3 py-2 rounded-xl transition-colors text-sm md:text-base",
     "md:link-underline",
-    isActive ? "font-semibold md:link-underline--active" : "hover:bg-zinc-100",
+    isActive ? "font-semibold md:link-underline--active" : "hover:bg-zinc-100 dark:hover:bg-zinc-800",
   ].join(" ");
 }
 
-/** Wspólna klasa „kafelków” */
 const BTN_SQ =
-  "inline-flex items-center justify-center h-11 w-11 rounded-2xl border border-zinc-300 hover:bg-zinc-100 transition";
+  "inline-flex items-center justify-center h-11 w-11 rounded-2xl border border-zinc-300 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition";
 
-/** Ikony SVG */
+/** Ikony */
 function IconGitHub(props: React.SVGProps<SVGSVGElement>) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden {...props}>
@@ -43,40 +42,20 @@ function IconLinkedIn(props: React.SVGProps<SVGSVGElement>) {
 
 export default function Navbar() {
   const { lang, setLang, t } = useI18n();
+  const { theme, toggle } = useTheme();     // ← jedyne źródło prawdy
+  const dark = theme === "dark";
 
   const [open, setOpen] = useState(false);
-  const [dark, setDark] = useState<boolean>(() => {
-    const saved = localStorage.getItem("theme");
-    if (saved === "dark") return true;
-    if (saved === "light") return false;
-    return window.matchMedia("(prefers-color-scheme: dark)").matches;
-  });
   const [scrolled, setScrolled] = useState(false);
 
   const panelRef = useRef<HTMLDivElement | null>(null);
   const firstLinkRef = useRef<HTMLAnchorElement | null>(null);
 
-  // blokada scrolla
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
+    return () => { document.body.style.overflow = ""; };
   }, [open]);
 
-  // globalny dark mode
-  useEffect(() => {
-    const root = document.documentElement;
-    if (dark) {
-      root.classList.add("dark");
-      localStorage.setItem("theme", "dark");
-    } else {
-      root.classList.remove("dark");
-      localStorage.setItem("theme", "light");
-    }
-  }, [dark]);
-
-  // cień przy scrollu
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 4);
     onScroll();
@@ -84,30 +63,7 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // obsługa Esc i focus trap
-  useEffect(() => {
-    if (!open) return;
-    const id = window.setTimeout(() => {
-      firstLinkRef.current?.focus();
-    }, 0);
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (!panelRef.current) return;
-      if (e.key === "Escape") {
-        e.preventDefault();
-        setOpen(false);
-        return;
-      }
-    };
-    document.addEventListener("keydown", handleKeyDown);
-    return () => {
-      window.clearTimeout(id);
-      document.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [open]);
-
   const toggleLang = () => setLang(lang === "pl" ? "en" : "pl");
-  const onNavClick = () => setOpen(false);
 
   return (
     <>
@@ -133,43 +89,25 @@ export default function Navbar() {
               </NavLink>
             ))}
 
-            <a
-              href="https://github.com/Malwina9086"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={BTN_SQ}
-              aria-label="GitHub"
-              title="GitHub"
-            >
+            <a href="https://github.com/Malwina9086" target="_blank" rel="noopener noreferrer" className={BTN_SQ} aria-label="GitHub" title="GitHub">
               <IconGitHub className="h-5 w-5" />
             </a>
-            <a
-              href="https://uk.linkedin.com/in/malwina-lukjanska-730605296/pl"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={BTN_SQ}
-              aria-label="LinkedIn"
-              title="LinkedIn"
-            >
+            <a href="https://uk.linkedin.com/in/malwina-lukjanska-730605296/pl" target="_blank" rel="noopener noreferrer" className={BTN_SQ} aria-label="LinkedIn" title="LinkedIn">
               <IconLinkedIn className="h-5 w-5" />
             </a>
 
-            {/* ⬇️ PRZEŁĄCZNIK MOTYWU (DESKTOP) – tłumaczony */}
+            {/* Theme switch (desktop) */}
             <button
               type="button"
-              onClick={() => setDark((d) => !d)}
+              onClick={toggle}
               className={BTN_SQ}
-              aria-label={
-                dark
-                  ? lang === "pl" ? "Wyłącz tryb ciemny" : "Turn off dark mode"
-                  : lang === "pl" ? "Włącz tryb ciemny" : "Turn on dark mode"
-              }
+              aria-label={dark ? t("theme.light") : t("theme.dark")}
               title={dark ? t("theme.light") : t("theme.dark")}
             >
               {dark ? "🌞" : "🌙"}
             </button>
 
-            {/* Przycisk zmiany języka */}
+            {/* Lang switch */}
             <button
               type="button"
               onClick={toggleLang}
@@ -183,7 +121,7 @@ export default function Navbar() {
 
           {/* Hamburger (mobile) */}
           <button
-            className="md:hidden inline-flex items-center justify-center rounded-xl border border-zinc-300 px-3 py-2 hover:bg-zinc-100"
+            className="md:hidden inline-flex items-center justify-center rounded-xl border border-zinc-300 dark:border-zinc-700 px-3 py-2 hover:bg-zinc-100 dark:hover:bg-zinc-800"
             aria-label={open ? "Zamknij menu" : "Otwórz menu"}
             aria-expanded={open}
             aria-controls="mobile-menu"
@@ -200,7 +138,7 @@ export default function Navbar() {
         </div>
       </nav>
 
-      {/* Backdrop mobile */}
+      {/* Backdrop */}
       {open && (
         <button
           type="button"
@@ -210,7 +148,7 @@ export default function Navbar() {
         />
       )}
 
-      {/* Panel mobilny */}
+      {/* Mobile panel */}
       <div
         id="mobile-menu"
         ref={panelRef}
@@ -235,10 +173,10 @@ export default function Navbar() {
                     "mobile-item",
                     isActive
                       ? "bg-emerald-50 font-semibold text-emerald-700"
-                      : "hover:bg-zinc-100 hover:pl-5 hover:shadow-sm dark:hover:bg-zinc-800",
+                      : "hover:bg-zinc-100 dark:hover:bg-zinc-800",
                   ].join(" ")
                 }
-                onClick={onNavClick}
+                onClick={() => setOpen(false)}
               >
                 <span className="flex items-center justify-between">
                   <span>{item.key ? t(item.key) : item.label}</span>
@@ -251,17 +189,14 @@ export default function Navbar() {
           </div>
 
           <div className="mt-3 grid grid-cols-2 gap-2">
-            {/* ⬇️ PRZEŁĄCZNIK MOTYWU (MOBILE) – tłumaczony */}
             <button
               type="button"
-              onClick={() => setDark((d) => !d)}
+              onClick={toggle}
               className="group w-full text-left px-4 py-3 rounded-xl border border-zinc-300 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800"
               title={dark ? t("theme.light") : t("theme.dark")}
             >
               {dark ? `🌞 ${t("theme.light")}` : `🌙 ${t("theme.dark")}`}
             </button>
-
-            {/* Zmiana języka */}
             <button
               type="button"
               onClick={toggleLang}
@@ -271,29 +206,6 @@ export default function Navbar() {
             >
               {lang === "pl" ? "EN" : "PL"}
             </button>
-          </div>
-
-          <div className="mt-3 flex items-center justify-center gap-3">
-            <a
-              href="https://github.com/Malwina9086"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={BTN_SQ}
-              aria-label="GitHub"
-              onClick={() => setOpen(false)}
-            >
-              <IconGitHub className="h-5 w-5" />
-            </a>
-            <a
-              href="https://uk.linkedin.com/in/malwina-lukjanska-730605296/pl"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={BTN_SQ}
-              aria-label="LinkedIn"
-              onClick={() => setOpen(false)}
-            >
-              <IconLinkedIn className="h-5 w-5" />
-            </a>
           </div>
         </div>
       </div>

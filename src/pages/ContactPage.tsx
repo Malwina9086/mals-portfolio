@@ -100,6 +100,7 @@ ${message}
                   "focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:border-emerald-400",
                   errors.email ? "border-red-500" : "border-zinc-400 dark:border-zinc-600",
                   "text-foreground",
+                  "text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400",
                 ].join(" ")}
               />
               {errors.email && <p className="mt-1 text-sm text-red-600">{errors.email}</p>}

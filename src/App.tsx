@@ -13,7 +13,7 @@ export default function App() {
   return (
     <I18nProvider>
       <BrowserRouter>
-        <div className="min-h-screen bg-background text-foreground">
+<div className="min-h-screen bg-white text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100">
           <Navbar />
           <main className="pt-24">
               <PageFade>

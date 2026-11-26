@@ -1,4 +1,4 @@
-import { useReveal } from "../components/useReveal";
+ import { useReveal } from "../components/useReveal";
 import { useI18n } from "../i18n";
 import { resumeContent } from "../data/resume";
 import TechPill from "../components/TechPill";
