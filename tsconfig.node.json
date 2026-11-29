@@ -4,41 +4,15 @@
     "lib": ["ES2020"],
     "module": "ESNext",
     "skipLibCheck": true,
-    "moduleResolution": "bundler",
+    "moduleResolution": "Bundler",
     "resolveJsonModule": true,
     "isolatedModules": true,
     "noEmit": true,
 
     "strict": true,
     "forceConsistentCasingInFileNames": true,
-    "types": ["node", "vite/client"]
+    "types": ["node"],
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo"
   },
-  "include": ["vite.config.ts", "eslint.config.js", "eslintrc.cjs"]
+  "include": ["vite.config.ts"]
 }
-
-
-//{
-  //"compilerOptions": {
-   // "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo",
-   // "target": "ES2023",
-   // "lib": ["ES2023"],
-   // "module": "ESNext",
-   // "skipLibCheck": true,
-
-    /* Bundler mode */
-   // "moduleResolution": "bundler",
-   // "allowImportingTsExtensions": true,
-   // "verbatimModuleSyntax": true,
-   // "moduleDetection": "force",
-   // "noEmit": true,
-
-    /* Linting */
-   // "strict": true,
-   // "noUnusedLocals": true,
-   // "noUnusedParameters": true,
-   // "erasableSyntaxOnly": true,
-   // "noFallthroughCasesInSwitch": true,
-   // "noUncheckedSideEffectImports": true
- // },
- // "include": ["vite.config.ts"]
-//}
