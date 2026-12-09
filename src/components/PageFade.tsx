@@ -12,7 +12,7 @@ export default function PageFade({ children }: { children: React.ReactNode }) {
   }, [pathname]);
 
   return (
-    <div className={`transition-opacity duration-200 ${visible ? "opacity-100" : "opacity-0"}`}>
+    <div className={`transition-opacity duration-200 motion-reduce:opacity-100 ${visible ? "opacity-100" : "opacity-0"}`}>
       {children}
     </div>
   );

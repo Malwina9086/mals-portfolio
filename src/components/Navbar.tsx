@@ -17,12 +17,12 @@ function desktopLinkClass({ isActive }: { isActive: boolean }) {
   return [
     "px-3 py-2 rounded-xl transition-colors text-sm md:text-base",
     "md:link-underline",
-    isActive ? "font-semibold md:link-underline--active" : "hover:bg-zinc-100 dark:hover:bg-zinc-800",
+    isActive ? "font-semibold text-emerald md:link-underline--active" : "hover:bg-violet-placeholder",
   ].join(" ");
 }
 
 const BTN_SQ =
-  "inline-flex items-center justify-center h-11 w-11 rounded-2xl border border-zinc-300 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition";
+  "inline-flex items-center justify-center h-11 w-11 rounded-2xl border border-border hover:bg-violet-placeholder transition";
 
 /** Ikony */
 function IconGitHub(props: React.SVGProps<SVGSVGElement>) {
@@ -42,7 +42,7 @@ function IconLinkedIn(props: React.SVGProps<SVGSVGElement>) {
 
 export default function Navbar() {
   const { lang, setLang, t } = useI18n();
-  const { theme, toggle } = useTheme();     // ← jedyne źródło prawdy
+  const { theme, toggle } = useTheme();
   const dark = theme === "dark";
 
   const [open, setOpen] = useState(false);
@@ -70,14 +70,14 @@ export default function Navbar() {
       <nav
         className={[
           "fixed top-0 inset-x-0 h-16 md:h-20 z-[70]",
-          "bg-white text-zinc-900 dark:bg-zinc-900 dark:text-white",
-          "border-b border-zinc-200 dark:border-zinc-700",
+          "bg-surface text-foreground",
+          "border-b border-border",
           scrolled ? "shadow-sm" : "",
         ].join(" ")}
       >
         <div className="container mx-auto h-full flex items-center justify-between px-4">
           <div className="flex items-center gap-2">
-            <span className="inline-block h-3 w-3 rounded-full bg-emerald-500" />
+            <span className="inline-block h-3 w-3 rounded-full bg-emerald" />
             <span className="font-bold text-lg md:text-xl">Mal&apos;s Portfolio</span>
           </div>
 
@@ -121,8 +121,8 @@ export default function Navbar() {
 
           {/* Hamburger (mobile) */}
           <button
-            className="md:hidden inline-flex items-center justify-center rounded-xl border border-zinc-300 dark:border-zinc-700 px-3 py-2 hover:bg-zinc-100 dark:hover:bg-zinc-800"
-            aria-label={open ? "Zamknij menu" : "Otwórz menu"}
+            className="md:hidden inline-flex items-center justify-center rounded-xl border border-border px-3 py-2 hover:bg-violet-placeholder"
+            aria-label={t(open ? "nav.closeMenu" : "nav.openMenu")}
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => setOpen((o) => !o)}
@@ -143,7 +143,7 @@ export default function Navbar() {
         <button
           type="button"
           className="fixed inset-0 top-16 bg-black/55 backdrop-blur-sm md:hidden z-[60]"
-          aria-label="Zamknij menu"
+          aria-label={t("nav.closeMenu")}
           onClick={() => setOpen(false)}
         />
       )}
@@ -155,13 +155,14 @@ export default function Navbar() {
         className={[
           "md:hidden fixed inset-x-0 top-16 z-[61]",
           "transform transition-transform duration-200",
-          open ? "translate-y-0 opacity-100" : "-translate-y-2 opacity-0 pointer-events-none",
+          open ? "translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0 pointer-events-none",
         ].join(" ")}
         role="dialog"
         aria-modal="true"
+        aria-label={t("nav.menu")}
       >
-        <div className="mx-4 rounded-2xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white shadow-2xl p-2">
-          <div className="divide-y divide-zinc-200 dark:divide-zinc-700">
+        <div className="mx-4 rounded-2xl border border-border bg-surface text-foreground shadow-2xl p-2">
+          <div className="divide-y divide-border">
             {NAV.map((item, i) => (
               <NavLink
                 key={item.to}
@@ -172,15 +173,15 @@ export default function Navbar() {
                     "group block w-full px-4 py-3 rounded-xl transition-all duration-150",
                     "mobile-item",
                     isActive
-                      ? "bg-emerald-50 font-semibold text-emerald-700"
-                      : "hover:bg-zinc-100 dark:hover:bg-zinc-800",
+                      ? "bg-emerald-placeholder font-semibold text-emerald"
+                      : "hover:bg-violet-placeholder",
                   ].join(" ")
                 }
                 onClick={() => setOpen(false)}
               >
                 <span className="flex items-center justify-between">
                   <span>{item.key ? t(item.key) : item.label}</span>
-                  <svg className="h-4 w-4 text-zinc-400" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <svg className="h-4 w-4 text-muted-foreground" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
                   </svg>
                 </span>
@@ -192,7 +193,7 @@ export default function Navbar() {
             <button
               type="button"
               onClick={toggle}
-              className="group w-full text-left px-4 py-3 rounded-xl border border-zinc-300 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+              className="group w-full text-left px-4 py-3 rounded-xl border border-border hover:bg-violet-placeholder"
               title={dark ? t("theme.light") : t("theme.dark")}
             >
               {dark ? `🌞 ${t("theme.light")}` : `🌙 ${t("theme.dark")}`}
@@ -200,7 +201,7 @@ export default function Navbar() {
             <button
               type="button"
               onClick={toggleLang}
-              className="group w-full text-left px-4 py-3 rounded-xl border border-zinc-300 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+              className="group w-full text-left px-4 py-3 rounded-xl border border-border hover:bg-violet-placeholder"
               aria-label={lang === "pl" ? "Switch language to English" : "Zmień język na polski"}
               title={lang === "pl" ? "Switch to English" : "Zmień na polski"}
             >

@@ -1,8 +1,17 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { useI18n } from "../i18n";
+
+const reducedMotion = "(prefers-reduced-motion: reduce)";
+
+function subscribe(callback: () => void) {
+  const media = window.matchMedia(reducedMotion);
+  media.addEventListener("change", callback);
+  return () => media.removeEventListener("change", callback);
+}
 
 export default function TypingCodeWindow() {
   const { lang } = useI18n();
+  const reduced = useSyncExternalStore(subscribe, () => window.matchMedia(reducedMotion).matches);
 
   // Zależne od języka
   const LINES = useMemo<string[]>(() => {
@@ -30,16 +39,18 @@ export default function TypingCodeWindow() {
 
   // Kursor
   useEffect(() => {
+    if (reduced) return;
     blinkIntervalRef.current = window.setInterval(() => {
       setBlink((b) => !b);
     }, 500);
     return () => {
       if (blinkIntervalRef.current) window.clearInterval(blinkIntervalRef.current);
     };
-  }, []);
+  }, [reduced]);
 
   // Maszyna do pisania
   useEffect(() => {
+    if (reduced) return;
     const current = LINES[line] ?? "";
 
     if (idx < current.length) {
@@ -54,7 +65,7 @@ export default function TypingCodeWindow() {
           setLine((l) => l + 1);
           setIdx(0);
         } else {
-          window.setTimeout(() => {
+          tickTimeoutRef.current = window.setTimeout(() => {
             setText("");
             setLine(0);
             setIdx(0);
@@ -66,7 +77,7 @@ export default function TypingCodeWindow() {
     return () => {
       if (tickTimeoutRef.current) window.clearTimeout(tickTimeoutRef.current);
     };
-  }, [idx, line, LINES]);
+  }, [idx, line, LINES, reduced]);
 
   // Reset animacji przy zmianie języka
   useEffect(() => {
@@ -76,20 +87,20 @@ export default function TypingCodeWindow() {
   }, [lang]);
 
   return (
-    <div className="rounded-2xl bg-neutral-900 text-neutral-100 code-window-glow">
-      <div className="flex items-center gap-2 px-4 py-2 border-b border-zinc-800 bg-zinc-900">
+    <div className="rounded-2xl border border-violet-outline bg-surface text-foreground code-window-glow">
+      <div className="flex items-center gap-2 px-4 py-2 border-b border-violet-outline bg-violet-placeholder">
         <span className="h-3 w-3 rounded-full bg-red-500" />
         <span className="h-3 w-3 rounded-full bg-yellow-400" />
-        <span className="h-3 w-3 rounded-full bg-green-500" />
-        <span className="ml-3 text-xs text-zinc-400">
+        <span className="h-3 w-3 rounded-full bg-emerald" />
+        <span className="ml-3 text-xs text-foreground">
           Malwina.jsx — Visual Studio Code
         </span>
       </div>
       <pre className="p-4 text-sm font-mono whitespace-pre-wrap min-h-[180px]">
-        {text}
+        {reduced ? LINES.join("\n") : text}
         <span
           className={`inline-block w-2 h-5 align-[-2px] ${
-            blink ? "bg-zinc-100" : "bg-transparent"
+            !reduced && blink ? "bg-violet" : "bg-transparent"
           }`}
         />
       </pre>

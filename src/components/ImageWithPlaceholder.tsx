@@ -20,7 +20,7 @@ export default function ImageWithPlaceholder({
   const [loaded, setLoaded] = useState(false);
 
   return (
-    <div className={`relative overflow-hidden ${aspectClassName} bg-zinc-100 ${className}`}>
+    <div className={`relative overflow-hidden ${aspectClassName} bg-emerald-placeholder ${className}`}>
       {/* BLUR-UP: jeśli mamy placeholderSrc, pokaż rozmyty podgląd pod spodem */}
       {placeholderSrc ? (
         <img

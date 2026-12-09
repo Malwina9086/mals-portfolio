@@ -19,33 +19,33 @@ export default function HomePage() {
             <img
               src="/assets/avatar1.jpg"
               alt="Malwina – avatar"
-              className="h-28 w-28 md:h-36 md:w-36 object-cover rounded-full ring-4 ring-emerald-200 avatar-float avatar-glow transition-transform duration-300 hover:-rotate-2"
+              className="h-28 w-28 md:h-36 md:w-36 object-cover rounded-full ring-4 ring-emerald-chip avatar-float avatar-glow transition-transform duration-300 hover:-rotate-2"
               loading="eager"
             />
             <div className="min-w-0">
               <h1 className="text-3xl md:text-5xl font-extrabold leading-tight break-words">
                 Malwina Lukjanska
               </h1>
-              <p className="mt-1 font-medium text-emerald-700 dark:text-emerald-400">
+              <p className="mt-1 font-medium text-emerald">
                 {t("home.subtitle")}
               </p>
             </div>
           </div>
 
-<p className="mt-6 text-lg text-zinc-600 dark:text-zinc-300 max-w-prose reveal reveal-delay-1">  {t("home.lead")}
+<p className="mt-6 text-lg text-muted-foreground max-w-prose reveal reveal-delay-1">  {t("home.lead")}
 </p>
 
           {/* OBA przyciski – jednakowe, zielone */}
           <div className="mt-6 flex flex-wrap gap-3 reveal reveal-delay-2">
             <Link
               to="/work"
-              className="inline-flex items-center justify-center rounded-xl px-5 py-3 bg-emerald-600 text-white hover:bg-emerald-700 active:scale-95 transition"
+              className="button-primary px-5 py-3 active:scale-95"
             >
               {t("home.cta.work")}
             </Link>
             <Link
               to="/contact"
-              className="inline-flex items-center justify-center rounded-xl px-5 py-3 bg-emerald-600 text-white hover:bg-emerald-700 active:scale-95 transition"
+              className="button-secondary px-5 py-3 active:scale-95"
             >
               {t("home.cta.contact")}
             </Link>
