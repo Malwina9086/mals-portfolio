@@ -21,7 +21,7 @@ export default function ResumePage() {
       </header>
 
       <div className="reveal reveal-delay-1 w-full max-w-3xl">
-        <div className="rounded-2xl border border-zinc-300 dark:border-zinc-700 bg-white/80 dark:bg-zinc-900/50 backdrop-blur-sm p-8 shadow-md space-y-10">
+        <div className="rounded-2xl border border-border bg-surface backdrop-blur-sm p-8 shadow-md space-y-10">
           {/* Podsumowanie */}
           <section>
             <h2 className="text-xl font-semibold mb-3">{t("resume.summary")}</h2>
@@ -43,7 +43,7 @@ export default function ResumePage() {
             <h2 className="text-xl font-semibold mb-4">{t("resume.experience")}</h2>
             <div className="space-y-5">
               {c.experience.map((e) => (
-                <div key={e.role + e.period} className="rounded-xl border p-4 bg-white/60 dark:bg-white/5">
+                <div key={e.role + e.period} className="rounded-xl border p-4 bg-background">
                   <div className="flex items-baseline justify-between gap-4 flex-wrap">
                     <h3 className="font-medium">{e.role}</h3>
                     <span className="text-sm text-muted-foreground">{e.period}</span>
@@ -59,7 +59,7 @@ export default function ResumePage() {
             <h2 className="text-xl font-semibold mb-4">{t("resume.projects")}</h2>
             <div className="space-y-5">
               {c.projects.map((p) => (
-                <div key={p.name} className="rounded-xl border p-4 bg-white/60 dark:bg-white/5">
+                <div key={p.name} className="rounded-xl border p-4 bg-background">
                   <div className="flex items-baseline justify-between gap-4 flex-wrap">
                     <h3 className="font-medium">{p.name}</h3>
                     <span className="text-sm text-muted-foreground">{p.tech}</span>
@@ -96,7 +96,7 @@ export default function ResumePage() {
             <a
               href={cvHref}
               download
-              className="inline-flex items-center justify-center rounded-xl px-6 py-3 font-medium bg-emerald-600 text-white hover:bg-emerald-700 active:scale-95 transition shadow-sm hover:shadow"
+              className="button-primary px-6 py-3 active:scale-95"
             >
               {t("resume.download")}
             </a>

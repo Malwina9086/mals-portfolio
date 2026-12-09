@@ -6,6 +6,10 @@ export const messages: Record<Lang, Record<string, string>> = {
     "nav.home": "Strona główna",
     "nav.work": "Moje prace",
     "nav.contact": "Kontakt",
+    "nav.menu": "Menu nawigacji",
+    "nav.openMenu": "Otwórz menu",
+    "nav.closeMenu": "Zamknij menu",
+    "work.filter": "Filtruj wg technologii",
     "nav.resume": "Resume",
 
     "home.subtitle": "Full-stack developerka — HTML • CSS • JavaScript • React • Node.js",
@@ -55,6 +59,10 @@ export const messages: Record<Lang, Record<string, string>> = {
     "nav.home": "Home",
     "nav.work": "Work",
     "nav.contact": "Contact",
+    "nav.menu": "Navigation menu",
+    "nav.openMenu": "Open menu",
+    "nav.closeMenu": "Close menu",
+    "work.filter": "Filter by technology",
     "nav.resume": "Resume",
 
     "home.subtitle": "Full-stack developer — HTML • CSS • JavaScript — React — Node.js",

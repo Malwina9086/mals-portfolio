@@ -61,10 +61,10 @@ export default function WorkPage() {
           onChange={onSearchChange}
           onKeyDown={onSearchKeyDown}
           placeholder={t("work.search.placeholder")}
-className="w-full md:w-80 rounded-xl border px-3 py-2 bg-white dark:bg-zinc-800 border-zinc-300 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400"          aria-label={t("work.search.placeholder")}
+className="field w-full md:w-80 px-3 py-2"          aria-label={t("work.search.placeholder")}
         />
 
-        <div className="flex flex-wrap gap-2" aria-label="Filter by technology">
+        <div className="flex flex-wrap gap-2" aria-label={t("work.filter")}>
           {ALL_TAGS.map((tag) => {
             const checked = activeTag === tag;
             return (
@@ -74,7 +74,6 @@ className="w-full md:w-80 rounded-xl border px-3 py-2 bg-white dark:bg-zinc-800 
                 onClick={() => onTagClick(tag)}
                 aria-pressed={checked}
                 title={`Filter: ${tag}`}
-                className="focus:outline-none"
               >
                 <TechPill name={tag} variant="solid" active={checked} size="sm" showIcon />
               </button>
@@ -86,7 +85,7 @@ className="w-full md:w-80 rounded-xl border px-3 py-2 bg-white dark:bg-zinc-800 
           <button
             type="button"
             onClick={clearAll}
-className="md:ml-auto rounded-xl border px-3 py-1.5 text-sm border-zinc-300 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800"            aria-label={t("work.clear")}
+className="button-secondary md:ml-auto px-3 py-1.5 text-sm"            aria-label={t("work.clear")}
             title={t("work.clear")}
           >
             {t("work.clear")}
@@ -115,10 +114,9 @@ className="md:ml-auto rounded-xl border px-3 py-1.5 text-sm border-zinc-300 dark
                 {...rootProps}
                 className={[
                   "group block cursor-pointer",
-                  "rounded-2xl border border-zinc-300 dark:border-zinc-700 overflow-hidden",
-                  "bg-white dark:bg-zinc-900",
+                  "rounded-2xl border border-border overflow-hidden",
+                  "bg-surface",
                   "transition-transform duration-200 hover:-translate-y-0.5 hover:shadow-lg",
-                  "focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500",
                 ].join(" ")}
                 aria-label={`${p.title[lang]} — open`}
               >
@@ -131,7 +129,7 @@ className="md:ml-auto rounded-xl border px-3 py-1.5 text-sm border-zinc-300 dark
                     aspectClassName="aspect-[16/10]"
                   />
                 ) : (
-                  <div className="aspect-[16/10] bg-muted" />
+                  <div className="aspect-[16/10] bg-violet-placeholder" />
                 )}
 
                 <div className="p-4">
@@ -153,7 +151,7 @@ className="md:ml-auto rounded-xl border px-3 py-1.5 text-sm border-zinc-300 dark
                           e.stopPropagation();
                           window.open(p.demoUrl, "_blank", "noopener");
                         }}
-                        className="inline-flex items-center justify-center rounded-xl px-3 py-2 bg-emerald-600 text-white hover:bg-emerald-700 active:scale-95 transition"
+                        className="button-primary px-3 py-2 active:scale-95"
                       >
                         {t("work.demo")}
                       </button>
@@ -166,7 +164,7 @@ className="md:ml-auto rounded-xl border px-3 py-1.5 text-sm border-zinc-300 dark
                           e.stopPropagation();
                           window.open(p.repoUrl, "_blank", "noopener");
                         }}
-                        className="inline-flex items-center justify-center rounded-xl px-3 py-2 border hover:bg-muted active:scale-95 transition"
+                        className="button-secondary px-3 py-2 active:scale-95"
                       >
                         {t("work.repo")}
                       </button>
@@ -182,7 +180,7 @@ className="md:ml-auto rounded-xl border px-3 py-1.5 text-sm border-zinc-300 dark
       <div className="mt-10 text-center reveal reveal-delay-1">
         <p className="text-muted-foreground">
           {t("work.footer")}{" "}
-          <Link to="/contact" className="text-emerald-600 hover:underline">
+          <Link to="/contact" className="text-emerald hover:underline">
             {t("work.footer.cta")}
           </Link>
           .
