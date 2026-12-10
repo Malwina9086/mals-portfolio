@@ -1,3 +1,4 @@
+import { linkedInUrl } from "../data/links";
 // src/components/Navbar.tsx
 import { useEffect, useRef, useState } from "react";
 import { NavLink } from "react-router-dom";
@@ -92,7 +93,7 @@ export default function Navbar() {
             <a href="https://github.com/Malwina9086" target="_blank" rel="noopener noreferrer" className={BTN_SQ} aria-label="GitHub" title="GitHub">
               <IconGitHub className="h-5 w-5" />
             </a>
-            <a href="https://uk.linkedin.com/in/malwina-lukjanska-730605296/pl" target="_blank" rel="noopener noreferrer" className={BTN_SQ} aria-label="LinkedIn" title="LinkedIn">
+            <a href={linkedInUrl} target="_blank" rel="noopener noreferrer" className={BTN_SQ} aria-label="LinkedIn" title="LinkedIn">
               <IconLinkedIn className="h-5 w-5" />
             </a>
 

@@ -17,7 +17,7 @@ export default function HomePage() {
         <div className="min-w-0">
           <div className="flex items-center gap-5 reveal">
             <img
-              src="/assets/avatar1.jpg"
+              src={`${import.meta.env.BASE_URL}assets/avatar1.jpg`}
               alt="Malwina – avatar"
               className="h-28 w-28 md:h-36 md:w-36 object-cover rounded-full ring-4 ring-emerald-chip avatar-float avatar-glow transition-transform duration-300 hover:-rotate-2"
               loading="eager"

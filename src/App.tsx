@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { HashRouter, Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import HomePage from "./pages/HomePage";
 import WorkPage from "./pages/WorkPage";
@@ -8,7 +8,7 @@ import ResumePage from "./pages/ResumePage";
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <HashRouter>
       <div className="min-h-screen bg-background text-foreground">
         <Navbar />
         <main className="pt-24">
@@ -23,6 +23,6 @@ export default function App() {
           </PageFade>
         </main>
       </div>
-    </BrowserRouter>
+    </HashRouter>
   );
 }

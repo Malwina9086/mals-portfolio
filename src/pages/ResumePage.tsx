@@ -10,8 +10,8 @@ export default function ResumePage() {
 
   const cvHref =
     lang === "pl"
-      ? "/assets/cv/Malwina_Lukjanska_CV_PL.pdf"
-      : "/assets/cv/Malwina_Lukjanska_CV_EN.pdf";
+      ? `${import.meta.env.BASE_URL}assets/cv/Malwina_Lukjanska_CV_PL.pdf`
+      : `${import.meta.env.BASE_URL}assets/cv/Malwina_Lukjanska_CV_EN.pdf`;
 
   return (
     <section className="container mx-auto px-6 py-24 flex flex-col items-center">
