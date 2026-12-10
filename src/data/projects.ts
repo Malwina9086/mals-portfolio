@@ -23,8 +23,7 @@ export const projects: Project[] = [
     },
     tech: ["HTML", "CSS", "JavaScript"],
     demoUrl: "https://mariusz-72.github.io/ice-cream-project-group-07/",
-    image: "/assets/projects/ice-cream.jpg",
-    placeholder: "/assets/projects/ice-cream.blur.jpg",
+    image: `${import.meta.env.BASE_URL}assets/projects/ice-cream.jpg`,
   },
   {
     id: "bookshelf",
@@ -35,8 +34,7 @@ export const projects: Project[] = [
     },
     tech: ["HTML", "CSS", "JavaScript"],
     demoUrl: "https://kglanos.github.io/goit-project-js/",
-    image: "/assets/projects/bookshelf.jpg",
-    placeholder: "/assets/projects/bookshelf.blur.jpg",
+    image: `${import.meta.env.BASE_URL}assets/projects/bookshelf.jpg`,
   },
   {
     id: "website",
@@ -47,8 +45,7 @@ export const projects: Project[] = [
     },
     tech: ["HTML", "CSS"],
     demoUrl: "https://malwina9086.github.io/goit-markup-hw-08/",
-    image: "/assets/projects/web-site.jpg",
-    placeholder: "/assets/projects/web-site.blur.jpg",
+    image: `${import.meta.env.BASE_URL}assets/projects/web-site.jpg`,
   },
   {
     id: "cat-breeds",
@@ -59,8 +56,7 @@ export const projects: Project[] = [
     },
     tech: ["JavaScript", "REST API", "HTML", "CSS"],
     demoUrl: "https://malwina9086.github.io/goit-js-hw-10/",
-    image: "/assets/projects/cats.jpg",
-    placeholder: "/assets/projects/cats.blur.jpg",
+    image: `${import.meta.env.BASE_URL}assets/projects/cats.jpg`,
   },
   {
     id: "image-finder",
@@ -71,7 +67,6 @@ export const projects: Project[] = [
     },
     tech: ["JavaScript", "REST API", "HTML", "CSS"],
     demoUrl: "https://malwina9086.github.io/goit-js-hw-11/",
-    image: "/assets/projects/image-finder.jpg",
-    placeholder: "/assets/projects/image-finder.blur.jpg",
+    image: `${import.meta.env.BASE_URL}assets/projects/image-finder.jpg`,
   },
 ];

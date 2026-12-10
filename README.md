@@ -1,69 +1,147 @@
-# React + TypeScript + Vite
+# Mal's Portfolio — From Code to Creation 💚💜
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive, bilingual developer portfolio built with React, TypeScript and Vite, designed to showcase my projects, technical skills and journey into software development.
 
-Currently, two official plugins are available:
+## About the Project
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+This portfolio is an ongoing personal project that reflects my development as a Junior Software Developer.
 
-## Expanding the ESLint configuration
+My goal is to build a modern, maintainable and user-friendly application while applying software development best practices, improving code quality and expanding my technical knowledge.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Tech Stack
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+| Technology | Purpose |
+|---|---|
+| React | Component-based user interface |
+| TypeScript | Static typing and type safety |
+| Vite | Development and build tooling |
+| Tailwind CSS | Responsive styling |
+| React Router | Client-side navigation |
+| ESLint | Static code analysis |
+| Git & GitHub | Version control and collaboration |
+| npm | Dependency management |
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+## Key Features
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- Responsive desktop, tablet and mobile layouts
+- Light and dark themes
+- English and Polish language support
+- Persistent theme and language preferences
+- Project search and technology filtering
+- Reusable React components
+- Animated code window
+- Reduced-motion support
+- Keyboard navigation and visible focus indicators
+- Downloadable CV in English and Polish
+- Contact via LinkedIn
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Application Structure
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- src/components — Reusable UI components
+- src/data — Project and resume data
+- src/i18n — Internationalisation
+- src/pages — Application pages
+- src/utils — Utility functions
+- src/App.tsx — Application layout and routing
+- src/index.css — Global styles and design tokens
+- src/main.tsx — Application entry point
+- public/assets — Static assets
+- .github/workflows — Deployment workflow
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## Getting Started
+
+Prerequisites:
+
+- Node.js 22.12 or later within the Node.js 22 release line
+- npm
+- Git
+
+Clone the repository:
+
+`git clone https://github.com/Malwina9086/mals-portfolio.git`
+
+Navigate to the project directory:
+
+`cd mals-portfolio`
+
+Install dependencies:
+
+`npm ci`
+
+Start the development server:
+
+`npm run dev`
+
+Open the local URL displayed in the terminal.
+
+## Available Scripts
+
+| Command | Description |
+|---|---|
+| npm run dev | Start the development server |
+| npm run build | Type-check and build the application |
+| npm run lint | Run ESLint |
+| npm run preview | Preview the production build |
+
+## Design System
+
+The portfolio follows an Emerald & Violet design direction, combining neutral backgrounds with green and purple accents.
+
+- Semantic colour tokens
+- Light and dark colour palettes
+- Consistent component styling
+- Responsive layouts
+- Visible focus indicators
+- System theme preference support
+
+## Development Workflow
+
+- Dedicated branches for individual tasks
+- Focused and incremental changes
+- Build and lint validation
+- Functional and responsive testing
+- Pull request review
+- Merging validated changes into the main branch
+
+## Code Quality and Maintenance
+
+Recent improvements include:
+
+- TypeScript configuration improvements
+- Dependency security updates
+- Repository cleanup and removal of tracked dependencies
+- Improved theme and language management
+- Reduced-motion support
+- Component styling consistency
+
+## Project Roadmap
+
+- [x] Resolve TypeScript build issues
+- [x] Review and update dependencies
+- [x] Clean up the repository
+- [x] Establish the Emerald & Violet design foundation
+- [x] Improve theme and language preferences
+- [ ] Complete automated deployment to GitHub Pages
+- [ ] Redesign the homepage
+- [ ] Enhance animations and transitions
+- [ ] Improve project presentation
+- [ ] Implement a functional contact form
+- [ ] Redesign the resume page
+- [ ] Complete accessibility testing
+- [ ] Improve SEO and performance
+
+## Deployment
+
+GitHub Pages deployment is currently in preparation. A live portfolio link will be added once deployment and production testing are complete.
+
+## Author
+
+Malwina — Junior Software Developer
+
+Full Stack Development graduate passionate about React, JavaScript, TypeScript and continuous learning.
+
+[GitHub Profile](https://github.com/Malwina9086)
+
+---
+
+**From Code to Creation.** 💚💜
