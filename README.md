@@ -2,6 +2,8 @@
 
 A responsive, bilingual developer portfolio built with React, TypeScript and Vite, designed to showcase my projects, technical skills and journey into software development.
 
+**Live Portfolio:** [View my portfolio](https://malwina9086.github.io/mals-portfolio/)
+
 ## About the Project
 
 This portfolio is an ongoing personal project that reflects my development as a Junior Software Developer.
@@ -121,7 +123,7 @@ Recent improvements include:
 - [x] Clean up the repository
 - [x] Establish the Emerald & Violet design foundation
 - [x] Improve theme and language preferences
-- [ ] Complete automated deployment to GitHub Pages
+- [x] Complete automated deployment to GitHub Pages
 - [ ] Redesign the homepage
 - [ ] Enhance animations and transitions
 - [ ] Improve project presentation
@@ -132,7 +134,13 @@ Recent improvements include:
 
 ## Deployment
 
-GitHub Pages deployment is currently in preparation. A live portfolio link will be added once deployment and production testing are complete.
+The portfolio is hosted on GitHub Pages and automatically deployed using GitHub Actions.
+
+The deployment workflow installs dependencies, runs ESLint, builds the production application and publishes the generated dist directory.
+
+The production application has been manually tested, including navigation, responsive layouts, theme and language switching, asset loading and CV downloads.
+
+**Live website:** [Mal's Portfolio](https://malwina9086.github.io/mals-portfolio/)
 
 ## Author
 
