@@ -1,5 +1,15 @@
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { useI18n } from "../i18n";
+import { useEffect, useState, useSyncExternalStore } from "react";
+
+const source = `const developer = {
+  name: "Malwina",
+  skills: [
+    "JavaScript",
+    "React"
+  ],
+  learning: true
+};
+
+console.log("Hello, World!");`;
 
 const reducedMotion = "(prefers-reduced-motion: reduce)";
 
@@ -9,100 +19,70 @@ function subscribe(callback: () => void) {
   return () => media.removeEventListener("change", callback);
 }
 
+function highlight(token: string) {
+  if (token.startsWith('"')) return "text-emerald";
+  if (token === "const" || token === "true" || token === "log") return "text-violet";
+  return "";
+}
+
+// Keep the entire snippet in layout, including soft wraps, while typing.
+const lines = Array.from(source.matchAll(/^.*$/gm), (line) => ({
+  end: line.index + line[0].length,
+  tokens: Array.from(line[0].matchAll(/"[^"]*"|\w+|[^\w"]+/g), (match) => ({
+    start: line.index + match.index,
+    text: match[0],
+    color: highlight(match[0]),
+  })),
+}));
+
+function Cursor() {
+  return <span className="code-cursor" />;
+}
+
 export default function TypingCodeWindow() {
-  const { lang } = useI18n();
   const reduced = useSyncExternalStore(subscribe, () => window.matchMedia(reducedMotion).matches);
+  const [position, setPosition] = useState(0);
 
-  // Zależne od języka
-  const LINES = useMemo<string[]>(() => {
-    if (lang === "pl") {
-      return [
-        `// Technologia, którą lubię:`,
-        'const stack = ["HTML","CSS","JavaScript","React","Node.js","TypeScript"];',
-        "stack.forEach(s => console.log(`✔ ${s}`));",
-      ];
-    }
-    return [
-      `// Technologies I enjoy:`,
-      'const stack = ["HTML","CSS","JavaScript","React","Node.js","TypeScript"];',
-      "stack.forEach(s => console.log(`✔ ${s}`));",
-    ];
-  }, [lang]);
-
-  const [text, setText] = useState<string>("");
-  const [line, setLine] = useState<number>(0);
-  const [idx, setIdx] = useState<number>(0);
-  const [blink, setBlink] = useState<boolean>(true);
-
-  const blinkIntervalRef = useRef<number | null>(null);
-  const tickTimeoutRef = useRef<number | null>(null);
-
-  // Kursor
   useEffect(() => {
     if (reduced) return;
-    blinkIntervalRef.current = window.setInterval(() => {
-      setBlink((b) => !b);
-    }, 500);
-    return () => {
-      if (blinkIntervalRef.current) window.clearInterval(blinkIntervalRef.current);
-    };
-  }, [reduced]);
-
-  // Maszyna do pisania
-  useEffect(() => {
-    if (reduced) return;
-    const current = LINES[line] ?? "";
-
-    if (idx < current.length) {
-      tickTimeoutRef.current = window.setTimeout(() => {
-        setText((prev) => prev + current.charAt(idx));
-        setIdx((i) => i + 1);
-      }, 40);
-    } else {
-      tickTimeoutRef.current = window.setTimeout(() => {
-        if (line < LINES.length - 1) {
-          setText((prev) => prev + "\n");
-          setLine((l) => l + 1);
-          setIdx(0);
-        } else {
-          tickTimeoutRef.current = window.setTimeout(() => {
-            setText("");
-            setLine(0);
-            setIdx(0);
-          }, 1500);
-        }
-      }, 600);
-    }
-
-    return () => {
-      if (tickTimeoutRef.current) window.clearTimeout(tickTimeoutRef.current);
-    };
-  }, [idx, line, LINES, reduced]);
-
-  // Reset animacji przy zmianie języka
-  useEffect(() => {
-    setText("");
-    setLine(0);
-    setIdx(0);
-  }, [lang]);
+    const done = position === source.length;
+    const delay = done ? 2100 : source[position] === "\n" ? 600 : 40;
+    const timer = window.setTimeout(() => setPosition(done ? 0 : position + 1), delay);
+    return () => window.clearTimeout(timer);
+  }, [position, reduced]);
 
   return (
-    <div className="rounded-2xl border border-violet-outline bg-surface text-foreground code-window-glow">
-      <div className="flex items-center gap-2 px-4 py-2 border-b border-violet-outline bg-violet-placeholder">
+    <div className="code-window-glow w-full min-w-0 rounded-2xl border border-violet-outline bg-surface text-foreground">
+      <div className="flex items-center gap-2 rounded-t-2xl border-b border-violet-outline bg-violet-placeholder px-4 py-3">
         <span className="h-3 w-3 rounded-full bg-red-500" />
         <span className="h-3 w-3 rounded-full bg-yellow-400" />
         <span className="h-3 w-3 rounded-full bg-emerald" />
-        <span className="ml-3 text-xs text-foreground">
-          Malwina.jsx — Visual Studio Code
-        </span>
+        <span className="ml-2 font-mono text-sm font-medium">developer.ts</span>
       </div>
-      <pre className="p-4 text-sm font-mono whitespace-pre-wrap min-h-[180px]">
-        {reduced ? LINES.join("\n") : text}
-        <span
-          className={`inline-block w-2 h-5 align-[-2px] ${
-            !reduced && blink ? "bg-violet" : "bg-transparent"
-          }`}
-        />
+      <pre className="sr-only"><code>{source}</code></pre>
+      <pre aria-hidden="true" className="px-3 py-5 font-mono text-[clamp(0.8125rem,3.5vw,0.9375rem)] leading-6 sm:px-5">
+        <code>
+          {lines.map((line, index) => (
+            <span key={index} className="flex min-h-6">
+              <span className="mr-4 hidden w-[2ch] shrink-0 select-none text-right text-muted-foreground sm:block">
+                {index + 1}
+              </span>
+              <span className="min-w-0 whitespace-pre-wrap [overflow-wrap:anywhere]">
+                {line.tokens.map(({ start, text, color }) => {
+                  const count = reduced ? text.length : Math.max(0, position - start);
+                  return (
+                    <span key={start} className={color}>
+                      {text.slice(0, count)}
+                      {!reduced && position >= start && count < text.length && <Cursor />}
+                      <span className="invisible">{text.slice(count)}</span>
+                    </span>
+                  );
+                })}
+                {!reduced && position === line.end && <Cursor />}
+              </span>
+            </span>
+          ))}
+        </code>
       </pre>
     </div>
   );

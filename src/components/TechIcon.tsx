@@ -4,6 +4,18 @@ type Props = { name: string; className?: string };
 export default function TechIcon({ name, className = "h-3.5 w-3.5" }: Props) {
   const k = normalize(name);
   switch (k) {
+    case "git":
+      return (
+        <svg viewBox="0 0 24 24" className={className} aria-hidden>
+          <rect x="3.5" y="3.5" width="17" height="17" rx="2" transform="rotate(45 12 12)" fill="currentColor" />
+          <path d="M7.5 4.5 17 14M12 9v8" stroke="white" strokeWidth="1.7" />
+          <g fill="white">
+            <circle cx="12" cy="9" r="2" />
+            <circle cx="12" cy="17" r="2" />
+            <circle cx="17" cy="14" r="2" />
+          </g>
+        </svg>
+      );
     case "react":
       return (
         <svg viewBox="0 0 256 256" className={`${className}`} aria-hidden>
