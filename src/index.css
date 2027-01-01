@@ -14,14 +14,6 @@ html { scroll-behavior: smooth; }
   min-width: 0; /* bezpieczne dla grid/flex children */
 }
 
-/* Dodatkowo, jeśli masz w okienku kodu długie linie — złam je zamiast rozpychać stronę */
-.code-window-glow,
-.code-window {
-  overflow-x: auto;      /* jeśli naprawdę musi przewinąć, niech przewija tylko okienko */
-  max-width: 100%;
-}
-
-
 .bg-hero-gradient {
   background:
     radial-gradient(60rem 30rem at 20% 10%, rgb(var(--violet) / 0.16), transparent 60%),
@@ -91,11 +83,21 @@ html { scroll-behavior: smooth; }
   border-radius: 9999px;
 }
 
-@keyframes panelGlow {
-  0%, 100% { box-shadow: 0 0 0 transparent }
-  50% { box-shadow: 0 0 25px rgb(var(--violet) / .18) }
+.code-window-glow {
+  box-shadow: 0 8px 32px rgb(var(--violet) / .12);
 }
-.code-window-glow { animation: panelGlow 6s ease-in-out infinite; }
+
+.code-cursor {
+  position: absolute;
+  height: 1.2em;
+  margin-top: .2em;
+  border-left: 2px solid rgb(var(--violet));
+  animation: code-blink 1s step-end infinite;
+}
+
+@keyframes code-blink {
+  50% { opacity: 0; }
+}
 
 @keyframes shimmer {
   0% { background-position: -200% 0; }
@@ -116,6 +118,9 @@ html { scroll-behavior: smooth; }
 }
 
 /* Błysk/połysk na hover (subtelny) */
+.pill-sheen {
+  overflow: hidden;
+}
 .pill-sheen::after {
   content: "";
   position: absolute;
@@ -238,4 +243,12 @@ html { scroll-behavior: smooth; }
     transition-duration: 0.01ms !important;
   }
   .reveal { opacity: 1; transform: none; }
+}
+/* Brand signature */
+.brand-signature {
+  font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
 }
